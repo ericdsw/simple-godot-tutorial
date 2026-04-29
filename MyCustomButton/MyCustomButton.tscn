@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://coihcu6lt14ld"]
+
+[ext_resource type="Script" uid="uid://ca5aql0t6avjd" path="res://MyCustomButton/my_custom_button.gd" id="1_4ucny"]
+
+[node name="MyCustomButton" type="Button" unique_id=2117488869]
+script = ExtResource("1_4ucny")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bj2jh55ot0sc4"]
+
+[ext_resource type="Script" uid="uid://curhxd2b5xd2i" path="res://CollisionExample/GameOverScreen/game_over_screen.gd" id="1_mm5al"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6jst1"]
+font_size = 32
+
+[sub_resource type="Animation" id="Animation_mm5al"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sgp4c"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yr8fy"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a6shj"]
+_data = {
+&"RESET": SubResource("Animation_mm5al"),
+&"fade_in": SubResource("Animation_sgp4c"),
+&"fade_out": SubResource("Animation_yr8fy")
+}
+
+[node name="GameOverScreen" type="Control" unique_id=835071141 node_paths=PackedStringArray("animation_player")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm5al")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1083899965]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4627451)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2096799685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=369706943]
+layout_mode = 2
+theme_override_constants/separation = 19
+
+[node name="TryAgainLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=909573078]
+layout_mode = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_6jst1")
+
+[node name="TryAgainButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1284928732]
+layout_mode = 2
+text = "Try Again"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1424449940]
+layout_mode = 2
+text = "Quit"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1551792735]
+libraries/ = SubResource("AnimationLibrary_a6shj")
+autoplay = &"fade_in"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/TryAgainButton" to="." method="_on_try_again_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://elst0xn32iil"]
+
+[ext_resource type="Script" uid="uid://dceffjs8rpmpn" path="res://ButtonExample/button_example.gd" id="1_nqb70"]
+[ext_resource type="PackedScene" uid="uid://coihcu6lt14ld" path="res://MyCustomButton/MyCustomButton.tscn" id="2_8wx82"]
+
+[node name="ButtonExample" type="Node2D" unique_id=871962497 node_paths=PackedStringArray("my_button")]
+script = ExtResource("1_nqb70")
+my_button = NodePath("Button")
+
+[node name="Button" type="Button" parent="." unique_id=1858585189]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "press me"
+
+[node name="MyCustomButton" parent="." unique_id=2117488869 instance=ExtResource("2_8wx82")]
+offset_top = 64.0
+offset_right = 8.0
+offset_bottom = 72.0
+text = "I have to be pressed twice"
+
+[connection signal="pressed" from="Button" to="." method="_my_button_action"]
+[connection signal="pressed_twice" from="MyCustomButton" to="." method="_on_my_custom_button_pressed_twice"]
